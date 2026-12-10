@@ -152,7 +152,3 @@ Snapshots hold copies of other people's pages, so keep them in the Actions cache
 ## v1.0 readiness
 
 [Exit criteria and current evidence](docs/v1-readiness.md).
-
-## v1.0 readiness
-
-[Exit criteria and current evidence](docs/v1-readiness.md).
