@@ -125,7 +125,7 @@ export function citeLink(base, cite) {
   return base.replace(/\{cite\}/g, cite).replace(/\{head\}/g, parts.slice(0, 2).join('/')).replace(/\{rest\}/g, parts.slice(2).join('/'));
 }
 
-// Keeps titles from breaking Markdown links
+// Keeps titles from breaking Markdown links; a backslash is escaped too, so one before a bracket can't undo it
 function escape(s) {
-  return String(s).replace(/([\[\]])/g, '\\$1');
+  return String(s).replace(/([\\[\]])/g, '\\$1');
 }

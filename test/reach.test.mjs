@@ -96,3 +96,10 @@ test('coverage counts each route, and shows a source checked through another URL
   const down = results.find((r) => r.id === 'api-down');
   assert.match(formatText([down]), /checked through 127\.0\.0\.1/);
 });
+
+// A backslash before a bracket stays literal, so the title can't close its link early
+test('a title with a backslash and brackets stays inside its link', () => {
+  const r = { id: 'odd', url: 'https://example.com/odd', status: 'changed' };
+  const md = formatMarkdown([r], [{ id: 'odd', url: r.url, title: 'C:\\ [draft]\\' }]);
+  assert.match(md, /- \[C:\\\\ \\\[draft\\\]\\\\ \(`odd`\)\]\(https:\/\/example\.com\/odd\)/);
+});

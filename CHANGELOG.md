@@ -17,6 +17,7 @@ Refmark uses `v0.MINOR.PATCH` until v1.0.0, following neon1's [versioning standa
 ### Fixed
 - HTTP 202 responses now report as unreachable instead of recording an empty page as a content change.
 - Failed and unverified rechecks clear pending content, so a stale result cannot be accepted as current.
+- Markdown reports escape backslashes in titles, so a title ending in a backslash no longer breaks its link.
 
 - `check` records how long each source has been unreachable, in `.refmark/<manifest name>/reach.json`, and reports list the longest-unreachable first with the date and number of failed checks. Sources that answer again leave the record.
 - A coverage line counts sources checked by page content, through another URL, by availability only, and not verified. A source checked through another URL says so in its report line.
