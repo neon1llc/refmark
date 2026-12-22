@@ -1,4 +1,5 @@
-// Tests for text normalization, ignore patterns, stable JSON, and hashing
+// test/normalize.test.mjs - Test text normalization, ignore patterns, stable JSON and hashing.
+
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeText, compilePattern, stableJson, hashContent, DEFAULT_IGNORE } from '../src/normalize.mjs';

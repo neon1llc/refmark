@@ -1,5 +1,7 @@
-// Text normalization and hashing: turns extracted text into a stable form so that only real
-// edits change the hash, not whitespace, Unicode variants, or boilerplate stamps.
+// src/normalize.mjs - Normalize and hash extracted text.
+//
+// Turns extracted text into a stable form so that only real edits change the hash, not whitespace,
+// Unicode variants, or boilerplate stamps.
 
 import { createHash } from 'node:crypto';
 

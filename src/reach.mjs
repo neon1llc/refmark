@@ -1,5 +1,7 @@
-// Reachability history: how long each source has been unreachable. It records dates and counts,
-// never page text. The file sits beside the snapshot cache, so a lost cache restarts the ages.
+// src/reach.mjs - Track how long each source has been unreachable.
+//
+// Records dates and counts, never page text. The file sits beside the snapshot cache, so a lost
+// cache restarts the ages.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { saveJson } from './manifest.mjs';
@@ -49,6 +51,7 @@ export function annotateReach(results, reach, now = new Date()) {
   return results;
 }
 
+// Writes the history sorted by id so each run changes only the entries that moved
 export function saveReach(path, reach) {
   saveJson(path, Object.fromEntries(Object.keys(reach).sort().map((id) => [id, reach[id]])));
 }

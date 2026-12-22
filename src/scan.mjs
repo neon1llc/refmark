@@ -1,5 +1,6 @@
-// Scanning: finds the outside links in Markdown and HTML files and merges them into a manifest,
-// recording which files cite each one. This is how a manifest stays in step with the documents.
+// src/scan.mjs - Find outside links in documents and merge them into a manifest.
+//
+// Records which files cite each link. This is how a manifest stays in step with the documents.
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
@@ -27,6 +28,7 @@ function* walk(path, extensions) {
 // ---- Finding links ----
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'", nbsp: ' ' };
+// Decodes the few HTML entities link text uses, and cleans tags, emphasis and extra spaces from titles
 const decode = (s) => s.replace(/&(amp|lt|gt|quot|apos|#39|nbsp);/g, (_, e) => ENTITIES[e]);
 const clean = (s) => decode(s.replace(/<[^>]+>/g, '')).replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
 

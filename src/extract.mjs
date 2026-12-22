@@ -1,5 +1,7 @@
-// Content extraction: picks the part of a response a reference cares about (its scope) and
-// turns it into text, canonical JSON, or raw bytes for hashing.
+// src/extract.mjs - Extract the watched part of a response.
+//
+// Picks the part of a response a reference cares about (its scope) and turns it into text,
+// canonical JSON, or raw bytes for hashing.
 
 import { parse } from 'node-html-parser';
 import { normalizeText, stableJson, DEFAULT_IGNORE } from './normalize.mjs';

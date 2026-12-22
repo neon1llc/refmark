@@ -1,4 +1,5 @@
-// Tests for the line diff, its size score, and the unified view
+// test/diff.test.mjs - Test the line diff, its size score and the unified view.
+
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { diffLines, summarize, unified } from '../src/diff.mjs';
@@ -10,6 +11,7 @@ function rebuild(ops) {
 
 test('produces a valid edit script for random inputs', () => {
   let seed = 7;
+  // Seeded generator, so failures repeat
   const rand = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
   for (let i = 0; i < 2000; i++) {
     const a = Array.from({ length: Math.floor(rand() * 15) }, () => 'abc'[Math.floor(rand() * 3)]);

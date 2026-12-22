@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// refmark command: hands the arguments to the CLI and exits with its status code
+
+// bin/refmark.mjs - Run the refmark command and exit with its status.
+
 import { main } from '../src/cli.mjs';
 
 process.exitCode = await main(process.argv.slice(2));

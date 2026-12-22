@@ -1,4 +1,5 @@
-// Tests for the unreachable history: ages across runs, recovery, an API route, and the report
+// test/reach.test.mjs - Test unreachable history across runs, recovery, API routes and the report.
+
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -27,11 +28,13 @@ before(async () => {
 });
 after(() => server.close());
 
+// Paths for a fresh manifest folder
 function workspace() {
   const dir = mkdtempSync(join(tmpdir(), 'refmark-reach-'));
   return pathsFor(join(dir, 'refmark.json'));
 }
 
+// The nth day after the fixed start date, and fetch options with no retry delay
 const day = (n) => new Date(Date.UTC(2026, 10, 1 + n));
 const noRetry = { timeout: 5000 };
 

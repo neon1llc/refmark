@@ -1,5 +1,7 @@
-// Line diff: Myers' O(ND) algorithm over normalized text, plus a size score and a unified view so
-// a reader can tell a typo fix from a rewrite at a glance.
+// src/diff.mjs - Compare normalized text line by line.
+//
+// Uses Myers' O(ND) algorithm over normalized text, plus a size score and a unified view so a
+// reader can tell a typo fix from a rewrite at a glance.
 
 // Computes the edit script between two line arrays. Returns a list of { op, line } with op one of
 // ' ' (kept), '-' (removed), '+' (added), in order. Common leading and trailing lines are trimmed

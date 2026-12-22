@@ -1,4 +1,5 @@
-// Tests for scoping and text extraction from HTML and JSON
+// test/extract.test.mjs - Test scoping and text extraction from HTML and JSON.
+
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { extract, extractHtml, extractJson, detectMode, ScopeError } from '../src/extract.mjs';

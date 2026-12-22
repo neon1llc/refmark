@@ -1,6 +1,7 @@
-// Manifest and lockfile handling. The manifest (refmark.json) says what to watch and how; the
-// lockfile (refmark.lock.json) records the accepted state of each source. Both are plain JSON meant
-// to be committed and reviewed.
+// src/manifest.mjs - Load and validate the manifest and lockfile.
+//
+// The manifest (refmark.json) says what to watch and how; the lockfile (refmark.lock.json) records
+// the accepted state of each source. Both are plain JSON meant to be committed and reviewed.
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, basename, join, resolve } from 'node:path';
@@ -33,6 +34,7 @@ export function pathsFor(manifestPath) {
 
 // ---- Reading and writing ----
 
+// Reads the manifest, fills in empty sections and throws when it has problems
 export function loadManifest(manifestPath) {
   if (!existsSync(manifestPath)) throw new Error(`no manifest at ${manifestPath} (run "refmark init" to create one)`);
   const data = JSON.parse(readFileSync(manifestPath, 'utf8'));
@@ -44,6 +46,7 @@ export function loadManifest(manifestPath) {
   return data;
 }
 
+// Reads the lockfile, or an empty one when none exists yet
 export function loadLock(lockPath) {
   if (!existsSync(lockPath)) return { version: 1, references: {} };
   const data = JSON.parse(readFileSync(lockPath, 'utf8'));
@@ -58,6 +61,7 @@ export function saveJson(path, data) {
   writeFileSync(path, JSON.stringify(data, null, 2) + '\n');
 }
 
+// Writes the lockfile with references sorted by id
 export function saveLock(lockPath, lock) {
   const sorted = Object.fromEntries(Object.keys(lock.references).sort().map((id) => [id, lock.references[id]]));
   saveJson(lockPath, { version: 1, references: sorted });

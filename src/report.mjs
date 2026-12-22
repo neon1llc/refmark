@@ -1,5 +1,7 @@
-// Reporting: a terminal summary for people running checks by hand, and a Markdown report for
-// issues and pull requests in CI.
+// src/report.mjs - Format check results for terminals and CI.
+//
+// People running checks by hand get a terminal summary; CI gets Markdown for issues and pull
+// requests.
 
 const ORDER = ['changed', 'scope-lost', 'rescoped', 'broken', 'unreachable', 'error', 'new', 'same'];
 
@@ -49,6 +51,7 @@ function detail(r) {
 
 // ---- Terminal ----
 
+// Lists results by status for the terminal; unchanged sources only when verbose
 export function formatText(results, { verbose = false } = {}) {
   const lines = [];
   for (const [status, list] of grouped(results)) {
@@ -77,11 +80,13 @@ export function coverage(results) {
   return tally;
 }
 
+// One line counting how each source was verified
 export function coverageLine(results) {
   const c = coverage(results);
   return `Coverage: ${c.page} by page content, ${c.through} through another URL, ${c.availability} availability only, ${c.unverified} not verified`;
 }
 
+// One line counting the sources checked in each status
 export function summaryLine(results) {
   const counts = grouped(results).map(([status, list]) => `${list.length} ${LABEL[status].split(',')[0]}`);
   return `${results.length} sources checked: ${counts.join(', ')}`;

@@ -1,9 +1,11 @@
-// Tests for manifest validation, ids, selection, and derived paths
+// test/manifest.test.mjs - Test manifest validation, ids, selection and derived paths.
+
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateManifest, idFromUrl, select, pathsFor, scopeKey } from '../src/manifest.mjs';
 
+// A manifest with empty settings around the given references
 const base = (references) => ({ settings: {}, scan: {}, references });
 
 test('accepts a sound manifest and reports each problem in a broken one', () => {

@@ -1,5 +1,7 @@
-// HTTP fetching: one polite request per source per run, with conditional headers, a timeout, a size
-// cap, and a single retry for errors that are usually temporary.
+// src/fetch.mjs - Fetch sources politely over HTTP.
+//
+// Sends one request per source per run, with conditional headers, a timeout, a size cap, and a
+// single retry for errors that are usually temporary.
 
 import { readFileSync } from 'node:fs';
 
@@ -75,6 +77,7 @@ function retryDelay(res) {
   return Number.isFinite(seconds) && seconds > 0 && seconds <= 30 ? seconds * 1000 : 3000;
 }
 
+// Waits before a retry
 function pause(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

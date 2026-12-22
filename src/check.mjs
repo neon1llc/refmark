@@ -1,5 +1,7 @@
-// Checking and accepting: fetches each source, compares it with the lockfile, keeps snapshots for
-// diffs, and records accepted state. Nothing here writes the lockfile except accept().
+// src/check.mjs - Check sources against the lockfile and accept new state.
+//
+// Fetches each source, compares it with the lockfile, keeps snapshots for diffs, and records
+// accepted state. Nothing here writes the lockfile except accept().
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
@@ -188,6 +190,7 @@ function hostOf(url) {
 // Short pages that ask the visitor to prove they are human. Long pages that merely mention a
 // CAPTCHA are left alone.
 const BOT_CHECK = /captcha|flagged as (potentially )?automated|verify (that )?you are (a )?human|just a moment\.\.\.|attention required|checking your browser|enable javascript and cookies to continue|access denied/i;
+// True for short bot-check pages; long pages that mention a CAPTCHA pass
 export function looksLikeBotCheck(text) {
   return Boolean(text) && text.split('\n').length < 60 && BOT_CHECK.test(text);
 }
@@ -200,10 +203,12 @@ function lockEntryFrom(r) {
   return entry;
 }
 
+// Pending entries waiting for accept, or none when nothing has been checked yet
 function readPending(paths) {
   return existsSync(paths.pendingIndex) ? JSON.parse(readFileSync(paths.pendingIndex, 'utf8')) : {};
 }
 
+// Writes a snapshot, creating its folder first
 function writeText(path, text) {
   mkdirSync(join(path, '..'), { recursive: true });
   writeFileSync(path, text);

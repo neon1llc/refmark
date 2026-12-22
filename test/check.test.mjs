@@ -1,5 +1,8 @@
-// End-to-end tests against a local HTTP server: new, same, changed, moved, broken, scope lost,
-// 304 handling, accept, and the CLI's exit codes
+// test/check.test.mjs - Test checking end to end against a local HTTP server.
+//
+// Covers new, same, changed, moved, broken, scope lost, 304 handling, accept and the CLI's exit
+// codes.
+
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -35,6 +38,7 @@ before(async () => {
 });
 after(() => server.close());
 
+// A page with navigation outside the main content, so scoping is exercised
 const html = (body) => `<html><body><nav>menu</nav><main><h1>Rule</h1>${body}</main></body></html>`;
 
 // A fresh manifest folder with the given references

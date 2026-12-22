@@ -1,4 +1,5 @@
-// Tests for link discovery in Markdown and HTML and for merging scan results into a manifest
+// test/scan.test.mjs - Test link discovery and merging scan results into a manifest.
+
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';

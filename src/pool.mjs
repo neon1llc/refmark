@@ -1,5 +1,6 @@
-// A small work pool: runs tasks with an overall concurrency limit and a per-host limit, so a
-// manifest full of one site's pages never hammers that site.
+// src/pool.mjs - Run tasks with overall and per-host concurrency limits.
+//
+// The per-host limit keeps a manifest full of one site's pages from hammering that site.
 
 // Runs worker(item) for every item and resolves with results in input order.
 export function runPool(items, worker, { concurrency = 8, perHost = 2, hostOf = () => '', onDone } = {}) {

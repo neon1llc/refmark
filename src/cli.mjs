@@ -1,5 +1,7 @@
-// Command-line interface: parses arguments and runs one command. Exit codes: 0 when every source
-// matches its accepted state, 1 when something needs a person to look, 2 for usage or setup errors.
+// src/cli.mjs - Parse refmark arguments and run one command.
+//
+// Exit codes: 0 when every source matches its accepted state, 1 when something needs a person to
+// look, 2 for usage or setup errors.
 
 import { parseArgs } from 'node:util';
 import { existsSync, writeFileSync, readFileSync } from 'node:fs';
@@ -40,6 +42,7 @@ Options
 
 // ---- Entry point ----
 
+// Runs one command from argv and resolves with the process exit code
 export async function main(argv) {
   let parsed;
   try {
