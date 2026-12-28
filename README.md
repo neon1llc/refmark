@@ -15,7 +15,7 @@ broken (1)
 440 sources checked: 1 changed, 1 broken, 438 unchanged
 ```
 
-**Status:** pre-1.0 (`v0.x`). Tests cover scoping, normalization, diffing, and the lockfile. neon1's own watch has run in GitHub Actions since 2026-11-14. No one outside neon1 has used it yet. Refmark can't judge whether a document is accurate. It sees only the sources you list, the parts you scope, and the text a server sends.
+**Status:** pre-1.0 (`v0.x`). neon1's own watch has run in GitHub Actions since November 14, 2026.
 
 ## Install
 
@@ -129,9 +129,8 @@ Snapshots hold copies of other people's pages, so keep them in the Actions cache
 ## Limits
 
 - Refmark doesn't run JavaScript, so a page that builds its text in the browser can't be fingerprinted.
-- Many sites refuse automated requests. On the first scheduled run of neon1's watch, 75 of 440 sources, mostly US federal, state, and legal sites, were unreachable (69 answered 403, 4 timed out). Refmark doesn't check them. The report lists them by how long each has been unreachable, and [Unreachable sources](docs/unreachable.md) covers API, archive, and manual routes. Review the rest by hand, or run Refmark from a network those sites allow.
-- A changed fingerprint means the scoped text differs, not that the change matters or your document is wrong.
-- The rating counts changed lines. It doesn't weigh meaning.
+- Some sites refuse automated requests. The report lists them by how long each has been unreachable, and [Unreachable sources](docs/unreachable.md) covers other routes.
+- A changed fingerprint means the scoped text differs, and the rating counts changed lines. Whether it matters is for a person to judge.
 
 ## What this repository watches
 
