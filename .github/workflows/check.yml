@@ -9,14 +9,41 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request replaces its older checks. Pushes to main are never cancelled
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # Every change runs one macOS job, because hosted macOS runners are scarce. A change whose newest changelog
+  # version has no tag yet is a release, and runs every combination
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.scope.outputs.skip }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - id: scope
+        env:
+          SKIP: '[{"os":"macos-latest","node":22},{"os":"macos-latest","node":26}]'
+        run: |
+          v=$(awk '/^##+ v[0-9]/{print $2; exit}' CHANGELOG.md)
+          tag=$(git ls-remote --tags origin "refs/tags/$v")
+          if [ -z "$tag" ]; then SKIP='[]'; fi
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
+
   check:
+    needs: scope
     # Cover supported Node LTS lines on every advertised desktop platform
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         node: [22, 24, 26]
+        exclude: ${{ fromJSON(needs.scope.outputs.skip) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:

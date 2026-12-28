@@ -5,6 +5,7 @@ Refmark uses `v0.MINOR.PATCH` until v1.0.0, following neon1's [versioning standa
 ## Unreleased
 
 ### Changed
+- Chore: everyday changes run one macOS job; the full macOS set runs before a release.
 - Require Node.js 22 or later, the earliest currently supported LTS line tested by CI.
 - Test Node.js 22, 24, and 26 on Linux, macOS, and Windows, install the packed package into a clean prefix, and scan source files for secrets.
 - CI audits the shipped dependency for known serious flaws.

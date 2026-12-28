@@ -19,7 +19,7 @@ broken (1)
 
 ## Install
 
-Node.js 22 or later. CI covers Node.js 22, 24, and 26 on Linux, macOS, and Windows.
+Node.js 22 or later. CI covers Node.js 22, 24, and 26 on Linux and Windows, and 24 on macOS, for every change. All three run on macOS before a release.
 
 ```sh
 npm install --global github:neon1llc/refmark
