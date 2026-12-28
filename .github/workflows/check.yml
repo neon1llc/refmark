@@ -18,8 +18,11 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
         node: [22, 24, 26]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: ${{ matrix.node }}
@@ -41,10 +44,13 @@ jobs:
   # Use the MIT-licensed Gitleaks CLI directly, avoiding an action dependency and write permissions
   secrets:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version: stable
@@ -54,3 +60,6 @@ jobs:
       - name: Scan repository files
         run: |
           "$(go env GOPATH)/bin/gitleaks" dir --no-banner --redact --exit-code 1 .
+      # A known serious flaw in what the package ships stops the change
+      - name: Audit dependencies
+        run: npm audit --omit=dev --audit-level=high

@@ -7,6 +7,7 @@ Refmark uses `v0.MINOR.PATCH` until v1.0.0, following neon1's [versioning standa
 ### Changed
 - Require Node.js 22 or later, the earliest currently supported LTS line tested by CI.
 - Test Node.js 22, 24, and 26 on Linux, macOS, and Windows, install the packed package into a clean prefix, and scan source files for secrets.
+- CI audits the shipped dependency for known serious flaws.
 - Pin workflow actions to immutable commits, including the action updates from open PR #1.
 - The current neon1 watch manifest contains 439 sources; issue #3's 440-source report predates the latest manifest change.
 
