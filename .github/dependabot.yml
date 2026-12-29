@@ -1,5 +1,5 @@
-# Dependabot: keeps the workflow actions and the one npm dependency current, one grouped pull
-# request a month for each
+# .github/dependabot.yml - Keeps the workflow actions and the one npm dependency current, one grouped pull
+# request a month for each.
 # A new version waits a week before it is proposed, long enough for a bad release to be pulled. Security updates never wait.
 version: 2
 updates:

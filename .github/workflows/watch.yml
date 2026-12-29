@@ -1,3 +1,5 @@
+# .github/workflows/watch.yml - Checks each source neon1 cites, every Monday.
+
 name: watch
 
 # Every Monday, checks each source neon1 cites (watch/neon1.json) against its accepted state and
