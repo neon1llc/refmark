@@ -1,3 +1,5 @@
+# .github/workflows/check.yml - Checks every change before it can merge.
+
 name: check
 
 # Every change keeps the tool sound: tests pass and the neon1 manifest and lockfile agree

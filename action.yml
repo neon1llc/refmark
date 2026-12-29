@@ -1,4 +1,4 @@
-# Refmark as a GitHub Action: checks the sources in a manifest and reports what changed. Use it in a
+# action.yml - Refmark as a GitHub Action: checks the sources in a manifest and reports what changed. Use it in a
 # scheduled workflow; see the README for a complete example.
 name: refmark
 description: Watch the sources your documents cite and find out when they change.
