@@ -1,7 +1,6 @@
 {
   "ignore": [],
   "baseline": {
-    "JS-05": 1,
     "GHA-08": 1
   }
 }
